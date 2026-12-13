@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudo de preço grátis | AchouApê</title>
+<meta name="description" content="Peça o estudo de preço grátis do seu apartamento em Fortaleza: vendas no prédio, anúncios parecidos e faixa de valor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#041937;--navy2:#0a2550;--gold:#E8C08A;--cream:#F7E4CA;--grad:linear-gradient(135deg,#BC7C41 0%,#D9A35F 45%,#E8C08A 100%);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--cream);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:20px 18px 60px}
+.back{display:inline-block;color:var(--gold);text-decoration:none;font-size:14px;padding:10px 0}
+h1{font-size:32px;line-height:1.08;font-weight:700;margin:6px 0 8px}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0 0 20px;color:#c3cad8;font-weight:300}
+.panel{background:rgba(10,37,80,.6);border:1px solid rgba(232,192,138,.22);border-radius:22px;padding:20px;margin-bottom:18px}
+h2{font-size:18px;margin:0 0 14px;color:var(--gold);font-weight:500}
+label{display:block;font-size:14px;color:#c3cad8;margin:0 0 6px}
+.f{margin-bottom:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+input{width:100%;min-height:48px;border-radius:14px;border:1px solid rgba(232,192,138,.3);background:rgba(4,25,55,.7);color:var(--cream);font:inherit;font-size:16px;padding:10px 14px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+input.bad{border-color:#ff8a7a}
+.err{display:none;color:#ffb4a8;font-size:13px;margin-top:4px}.bad+.err{display:block}
+.opt{color:#8f9ab0;font-weight:300}
+.lgpd{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#c3cad8;margin-bottom:6px}
+.lgpd input{width:24px;min-height:24px;height:24px;flex:none;margin-top:2px;accent-color:#E8C08A}
+.go{width:100%;min-height:68px;border:0;border-radius:18px;background:var(--grad);color:var(--navy);font:inherit;font-size:19px;font-weight:700;cursor:pointer;box-shadow:0 10px 34px rgba(188,124,65,.38)}
+.note{font-size:13px;color:#a9b4c8;margin:14px 0 0}
+.ok{display:none;text-align:center}.ok.on{display:block}
+.ok a{display:block;margin-top:12px;color:var(--gold)}
+.ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;max-width:520px;margin:0 auto;background:#F7E4CA;color:#041937;border-radius:18px;padding:16px;box-shadow:0 14px 40px rgba(0,0,0,.5);font-size:14px;line-height:1.45;display:none}
+.ck.on{display:block}.ck p{margin:0 0 12px}
+.ck .bt{display:flex;gap:10px}
+.ck button{flex:1;min-height:46px;border-radius:12px;font:inherit;font-weight:500;cursor:pointer;border:1px solid #041937}
+.ck .okb{background:#041937;color:#F7E4CA}.ck .no{background:transparent;color:#041937}
+footer{text-align:center;margin-top:10px}
+footer button{background:none;border:0;color:#a9b4c8;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;padding:8px}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← AchouApê</a>
+  <h1>Estudo de preço <span>grátis</span></h1>
+  <p class="sub">Receba um PDF com as vendas registradas no prédio, os anúncios parecidos e a faixa de valor do seu apê. O primeiro estudo é grátis, um por CPF e por apartamento.</p>
+
+  <form id="f" novalidate>
+    <div class="panel">
+      <h2>Seus dados</h2>
+      <div class="f"><label for="nome">Nome completo</label><input id="nome" autocomplete="name" required><div class="err">Informe nome e sobrenome.</div></div>
+      <div class="f"><label for="cpf">CPF</label><input id="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" required><div class="err">CPF inválido. Confira os números.</div></div>
+      <div class="f"><label for="tel">Telefone / WhatsApp</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(85) 90000-0000" required><div class="err">Informe DDD e número.</div></div>
+      <div class="f"><label for="mail">E-mail</label><input id="mail" type="email" autocomplete="email" required><div class="err">E-mail inválido.</div></div>
+    </div>
+
+    <div class="panel">
+      <h2>Seu imóvel</h2>
+      <div class="row">
+        <div class="f"><label for="rua">Rua</label><input id="rua" autocomplete="off" required><div class="err">Informe a rua.</div></div>
+        <div class="f"><label for="num">Número</label><input id="num" inputmode="numeric" required><div class="err">Informe o número.</div></div>
+      </div>
+      <div class="f"><label for="pred">Nome do prédio</label><input id="pred" autocomplete="off" required><div class="err">Informe o nome do prédio.</div></div>
+      <div class="row">
+        <div class="f"><label for="apto">Nº do apto</label><input id="apto" required><div class="err">Informe o apto.</div></div>
+        <div class="f"><label for="andar">Andar</label><input id="andar" inputmode="numeric" required><div class="err">Informe o andar.</div></div>
+      </div>
+      <div class="row">
+        <div class="f"><label for="area">Área (m²)</label><input id="area" inputmode="decimal" required><div class="err">Informe a área.</div></div>
+        <div class="f"><label for="q">Quartos</label><input id="q" inputmode="numeric" required><div class="err">Informe.</div></div>
+      </div>
+      <div class="row">
+        <div class="f"><label for="s">Suítes</label><input id="s" inputmode="numeric" required><div class="err">Informe.</div></div>
+        <div class="f"><label for="v">Vagas</label><input id="v" inputmode="numeric" required><div class="err">Informe.</div></div>
+      </div>
+      <div class="row">
+        <div class="f"><label for="cond">Condomínio R$ <span class="opt">(opcional)</span></label><input id="cond" inputmode="numeric"></div>
+        <div class="f"><label for="val">Valor em mente R$ <span class="opt">(opcional)</span></label><input id="val" inputmode="numeric"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <label class="lgpd" for="lgpd"><input type="checkbox" id="lgpd"><span>Autorizo a AchouApê a usar meus dados para fazer o estudo de preço e entrar em contato comigo sobre ele, conforme a LGPD. Posso pedir a exclusão a qualquer momento pelo WhatsApp.</span></label>
+      <div class="err" id="lgpdErr" style="display:none">Marque a autorização para continuar.</div>
+    </div>
+
+    <button class="go" type="submit">Pedir meu estudo grátis</button>
+    <p class="note">Ao enviar, o WhatsApp da AchouApê abre com seus dados prontos. É só tocar em enviar. O estudo é uma estimativa de mercado baseada em anúncios e vendas registradas, não é laudo de avaliação.</p>
+  </form>
+  <div class="panel ok" id="ok"><h2>Quase lá</h2><p>Se o WhatsApp não abriu, toque abaixo para enviar o pedido.</p><a id="again" href="#">Abrir WhatsApp</a></div>
+  <footer><button type="button" id="abreCk">Cookies e privacidade</button></footer>
+</main>
+
+<div class="ck" id="ck" role="region" aria-label="Aviso de cookies">
+  <p>Usamos cookies da Meta e do TikTok para medir visitas e mostrar anúncios de imóveis. Seus dados do formulário nunca são enviados a eles.</p>
+  <div class="bt"><button type="button" class="no" id="ckNo">Recusar</button><button type="button" class="okb" id="ckOk">Aceitar</button></div>
+</div>
+
+<script src="../pixels.js"></script>
+<script>
+{
+const WHATSAPP='5585986189678';
+const $=id=>document.getElementById(id);
+const PX=window.ACHOU_PIXELS||{},META_PIXEL_ID=PX.meta||'',TIKTOK_PIXEL_ID=PX.tiktok||'',CK='achouape_cookies';
+let pixOn=false;
+function loadPixels(){
+  if(pixOn)return;pixOn=true;
+  if(META_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',META_PIXEL_ID);fbq('track','PageView');fbq('trackCustom','Estudo_Aberto')}
+  if(TIKTOK_PIXEL_ID){!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=r;ttq._t=ttq._t||{};ttq._t[e]=+new Date;ttq._o=ttq._o||{};ttq._o[e]=n||{};var o=d.createElement("script");o.type="text/javascript";o.async=!0;o.src=r+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(TIKTOK_PIXEL_ID);ttq.page()}(window,document,'ttq')}
+}
+/* evento Lead sem nenhum dado pessoal */
+function leadEvent(){
+  if(!pixOn)return;
+  if(window.fbq){fbq('track','Lead',{content_name:'Estudo de preço',content_category:'estudo'});fbq('trackCustom','Estudo_Enviado')}
+  if(window.ttq){ttq.track('SubmitForm',{content_id:'estudo',content_type:'product',content_name:'Estudo de preço'})}
+}
+const ck=$('ck');
+const setCk=v=>{try{localStorage.setItem(CK,v)}catch(e){}ck.classList.remove('on');if(v==='sim')loadPixels();else if(pixOn)location.reload()};
+$('ckOk').onclick=()=>setCk('sim');$('ckNo').onclick=()=>setCk('nao');$('abreCk').onclick=()=>ck.classList.add('on');
+let ckv=null;try{ckv=localStorage.getItem(CK)}catch(e){}
+if(ckv==='sim')loadPixels();else if(ckv!=='nao')setTimeout(()=>ck.classList.add('on'),900);
+
+/* máscaras e validação */
+const cpfOk=s=>{s=s.replace(/\D/g,'');if(s.length!==11||/^(\d)\1+$/.test(s))return false;
+  for(const n of [9,10]){let t=0;for(let i=0;i<n;i++)t+=+s[i]*(n+1-i);const d=(t*10%11)%10;if(d!==+s[n])return false}return true};
+$('cpf').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'').slice(0,11);
+  e.target.value=d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2')});
+$('tel').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'').slice(0,11);
+  e.target.value=d.length>6?d.replace(/(\d{2})(\d{4,5})(\d{4})$/,'($1) $2-$3'):d.length>2?d.replace(/(\d{2})(\d+)/,'($1) $2'):d});
+const rules={nome:v=>v.trim().split(/\s+/).filter(x=>x.length>1).length>=2,cpf:cpfOk,
+  tel:v=>{const d=v.replace(/\D/g,'');return d.length===10||d.length===11},
+  mail:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())};
+['rua','num','pred','apto','andar','area','q','s','v'].forEach(k=>rules[k]=v=>v.trim()!=='');
+const keys=Object.keys(rules);
+keys.forEach(k=>$(k).addEventListener('input',()=>$(k).classList.remove('bad')));
+
+let lastUrl='';
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  let first=null;
+  keys.forEach(k=>{const bad=!rules[k]($(k).value);$(k).classList.toggle('bad',bad);if(bad&&!first)first=$(k)});
+  const lg=$('lgpd').checked;$('lgpdErr').style.display=lg?'none':'block';
+  if(first){first.focus();return}
+  if(!lg){$('lgpd').focus();return}
+  const g=k=>$(k).value.trim();
+  const brl=v=>v?'R$ '+v.replace(/\D/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,'.'):'';
+  const L=['Olá! Quero o estudo de preço grátis.','',
+   '*Meus dados*','Nome: '+g('nome'),'CPF: '+g('cpf'),'Telefone: '+g('tel'),'E-mail: '+g('mail'),'',
+   '*Meu imóvel*','Endereço: '+g('rua')+', '+g('num'),'Prédio: '+g('pred'),'Apto: '+g('apto')+' | Andar: '+g('andar'),
+   'Área: '+g('area')+' m²','Quartos: '+g('q')+' | Suítes: '+g('s')+' | Vagas: '+g('v')];
+  if(g('cond'))L.push('Condomínio: '+brl(g('cond')));
+  if(g('val'))L.push('Valor que tenho em mente: '+brl(g('val')));
+  L.push('','Autorizo o uso dos meus dados para o estudo e contato (LGPD).');
+  lastUrl='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(L.join('\n'));
+  leadEvent();
+  $('ok').classList.add('on');
+  setTimeout(()=>{location.href=lastUrl},350);
+});
+$('again').addEventListener('click',e=>{e.preventDefault();if(lastUrl)location.href=lastUrl});
+}
+</script>
+</body>
+</html>
