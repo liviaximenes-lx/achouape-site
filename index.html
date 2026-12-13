@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#041937">
+<meta name="description" content="AchouApê Imobiliária: apartamentos em Fortaleza por região: Fátima, Aldeota, Papicu, Cocó, Parquelândia e mais. Fale com a gente pelo WhatsApp.">
+<title>AchouApê Imobiliária</title>
+<meta name="claude:search" content="Página de link na bio de uma imobiliária em Fortaleza, com botões de WhatsApp e catálogos de apartamentos por região. A pessoa escolhe a região, passa as fotos dos apês e pede mais opções pelo WhatsApp. Visual azul-marinho e dourado com símbolo 3D girando.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedora e segura, poucas palavras, botões grandes
+   IDEA: a chave dourada da AchouApê: o símbolo da logo vira um objeto 3D que gira na sua mão
+   PICTURE: casa + prédio da logo em ouro, extrudados em 3D, com poeira dourada flutuando
+   COLOUR/TYPE: navy #041937 dominante, ouro bronze→dourado, creme; Lexend (letra da logo)
+   LAYOUT: coluna única de celular (máx. 520px), 3D no topo, botões, destaques, busca, vender */
+:root{--navy:#041937;--navy2:#0a2550;--bronze:#BC7C41;--gold:#E8C08A;--cream:#F7E4CA;--graf:#252A30;
+--grad:linear-gradient(135deg,#BC7C41 0%,#D9A35F 45%,#E8C08A 100%);color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--navy);color:var(--cream);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 40% at 50% 22%,rgba(232,192,138,.16),transparent 70%),radial-gradient(80% 50% at 50% 110%,rgba(10,37,80,.9),transparent)}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:0 18px 120px}
+.hero{min-height:min(92svh,780px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 0 22px}
+.fallback{display:none;width:min(60vw,280px);margin:auto auto 18px;animation:float 6s ease-in-out infinite}
+.no3d .fallback{display:block}
+@keyframes float{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+.word{width:min(78vw,330px);height:auto;display:block;margin:0 auto 6px;filter:drop-shadow(0 6px 22px rgba(0,0,0,.45))}
+.tag{margin:6px 0 0;font-weight:300;font-size:17px;color:#e9dcc8;text-wrap:balance;max-width:30ch}
+.tag b{font-weight:500;color:var(--gold)}
+.hint{margin-top:18px;font-size:13px;color:#a9b4c8;display:flex;gap:8px;align-items:center}
+.hint i{width:18px;height:28px;border:1.5px solid #a9b4c8;border-radius:10px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:6px;margin-left:-1.5px;background:var(--gold);border-radius:2px;animation:sc 1.6s infinite}
+@keyframes sc{60%{transform:translateY(8px);opacity:0}}
+.links{display:grid;gap:12px}
+.btn{display:flex;align-items:center;gap:14px;min-height:62px;padding:12px 18px;border-radius:18px;text-decoration:none;color:var(--cream);
+background:rgba(10,37,80,.62);border:1px solid rgba(232,192,138,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+font-size:17px;font-weight:500;transition:transform .25s,border-color .25s,background .25s;cursor:pointer;width:100%;font-family:inherit;text-align:left}
+.btn:hover{border-color:var(--gold);transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn svg{width:26px;height:26px;flex:none}
+.btn small{display:block;font-size:13px;font-weight:300;color:#c9cfdb}
+.btn .go{margin-left:auto;opacity:.6;width:18px;height:18px}
+.btn.main{background:var(--grad);color:var(--navy);border:0;min-height:72px;font-size:19px;font-weight:700;box-shadow:0 10px 34px rgba(188,124,65,.38);position:relative;overflow:hidden}
+.btn.main small{color:#3a2a17}
+.btn.main::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);animation:shine 4.5s 1.5s infinite}
+@keyframes shine{30%,100%{transform:translateX(100%)}}
+section{margin-top:64px}
+h2{font-size:30px;line-height:1.08;font-weight:700;margin:0 0 6px;text-wrap:balance;color:var(--cream)}
+h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0 0 20px;color:#c3cad8;font-weight:300}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 18px 18px;margin:0 -18px;scrollbar-width:none;perspective:900px}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 84%;scroll-snap-align:center;border-radius:22px;overflow:hidden;background:var(--graf);border:1px solid rgba(232,192,138,.22);
+transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .2s ease-out;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.card figure{margin:0;aspect-ratio:4/3;position:relative;background:#0a2550}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card figcaption{position:absolute;left:12px;top:12px;background:rgba(4,25,55,.82);backdrop-filter:blur(6px);padding:4px 12px;border-radius:99px;font-size:13px;color:var(--gold)}
+.card .body{padding:16px 18px 18px}
+.price{font-size:26px;font-weight:700;white-space:nowrap;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.street{margin:2px 0 10px;font-size:15px;color:#d9dde6}
+.specs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:#c3cad8;margin:0 0 14px;padding:0;list-style:none}
+.specs li{white-space:nowrap}
+.card .btn{min-height:50px;font-size:15px;justify-content:center;background:rgba(232,192,138,.12)}
+.arrows{display:flex;gap:10px;justify-content:flex-end;margin-top:-4px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(232,192,138,.35);background:rgba(10,37,80,.6);color:var(--gold);font-size:20px;cursor:pointer}
+.note{font-size:13px;color:#8f9ab0;margin:6px 0 0}
+.panel{background:rgba(10,37,80,.6);border:1px solid rgba(232,192,138,.22);border-radius:22px;padding:20px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid rgba(232,192,138,.35);background:transparent;color:var(--cream);font:inherit;font-size:15px;cursor:pointer;transition:background .2s,color .2s}
+.chip[aria-pressed=true]{background:var(--grad);color:var(--navy);border-color:transparent;font-weight:500}
+label{display:block;font-size:14px;color:#c3cad8;margin:0 0 6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:14px}
+input,select{width:100%;min-height:48px;border-radius:14px;border:1px solid rgba(232,192,138,.3);background:rgba(4,25,55,.7);color:var(--cream);font:inherit;font-size:16px;padding:10px 14px}select{padding-right:34px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#E8C08A 50%),linear-gradient(135deg,#E8C08A 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat}
+.field{margin-bottom:14px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+footer{text-align:center;margin-top:72px;color:#8f9ab0;font-size:13px}
+footer img{width:120px;display:block;margin:0 auto 10px;opacity:.9}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;width:60px;height:60px;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.fab.on{transform:scale(1)}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));z-index:6;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#F7E4CA;color:#041937;padding:12px 18px;border-radius:14px;font-size:15px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:.3s;width:max-content;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.fab svg{width:30px;height:30px}
+.regs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.reg{position:relative;display:block;aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:1px solid rgba(232,192,138,.3);background:#0a2550;color:var(--cream);text-decoration:none;box-shadow:0 14px 30px rgba(0,0,0,.35);transition:transform .25s,border-color .25s}
+.reg:hover{transform:translateY(-3px);border-color:var(--gold)}.reg:active{transform:scale(.98)}
+.reg:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.reg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,25,55,0) 30%,rgba(4,25,55,.94) 88%)}
+.reg span{position:absolute;left:14px;right:12px;bottom:12px;z-index:1;font-weight:700;font-size:17px;line-height:1.15;text-wrap:balance}
+.reg small{display:block;margin-top:5px;font-weight:400;font-size:12.5px;color:var(--gold)}
+.sheet{position:fixed;inset:0;z-index:20;background:var(--navy);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+.sheet.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.sheet .in{max-width:520px;margin:0 auto;padding:0 18px 110px}
+.sheet header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:14px 0 12px;background:linear-gradient(var(--navy) 75%,rgba(4,25,55,0))}
+.sheet header h2{font-size:22px;margin:0;flex:1}
+.x{width:46px;height:46px;flex:none;border-radius:50%;border:1px solid rgba(232,192,138,.4);background:rgba(10,37,80,.7);color:var(--gold);font-size:24px;line-height:1;cursor:pointer}
+.im{border-radius:22px;overflow:hidden;background:var(--graf);border:1px solid rgba(232,192,138,.22);margin-bottom:18px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/3;background:#0a2550}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
+.im .ph{position:relative}
+.im .cnt{position:absolute;right:10px;bottom:10px;background:rgba(4,25,55,.82);color:var(--cream);font-size:12px;padding:3px 10px;border-radius:99px}
+.im .bq{position:absolute;left:10px;top:10px;background:rgba(4,25,55,.82);color:var(--gold);font-size:13px;padding:4px 12px;border-radius:99px}
+.im .body{padding:14px 16px 16px}
+.im .btn{min-height:50px;font-size:15px;justify-content:center;background:rgba(232,192,138,.12)}
+.mais{margin-top:8px}
+.ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;max-width:520px;margin:0 auto;background:#F7E4CA;color:#041937;border-radius:18px;padding:16px;box-shadow:0 14px 40px rgba(0,0,0,.5);font-size:14px;line-height:1.45;display:none}
+.ck.on{display:block}
+.ck p{margin:0 0 12px}
+.ck a{color:#041937;font-weight:500}
+.ck .bt{display:flex;gap:10px}
+.ck button{flex:1;min-height:46px;border-radius:12px;font:inherit;font-weight:500;cursor:pointer;border:1px solid #041937}
+.ck .ok{background:#041937;color:#F7E4CA}.ck .no{background:transparent;color:#041937}
+.pv{font-size:13px;color:#c3cad8}.pv summary{cursor:pointer;color:#a9b4c8}
+footer button.lk{background:none;border:0;color:#a9b4c8;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;padding:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media (min-width:700px){.card{flex-basis:78%}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="glow"></div>
+<main>
+  <header class="hero">
+    <img class="fallback" src="img/simbolo.png" alt="">
+    <img class="word" src="img/wordmark.png" alt="AchouApê Imobiliária">
+    <p class="tag">Seu primeiro apê com os <b>menores juros do Minha Casa Minha Vida</b>. Simulação grátis e resposta rápida.</p>
+    <div class="hint"><i></i> toque e arraste o símbolo</div>
+  </header>
+
+  <nav class="links" aria-label="Opções">
+    <a class="btn main wa" data-msg="Olá! Vim pelo link da bio e quero ajuda para encontrar um apê." href="#">
+      <svg viewBox="0 0 24 24" fill="#041937"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+      <span>Falar no WhatsApp<small>Resposta rápida, sem compromisso</small></span>
+    </a>
+    <a class="btn" href="#regioes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#E8C08A" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <span>Apartamentos por região<small>Fátima, Aldeota, Papicu, Parquelândia</small></span>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="#E8C08A" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
+    </a>
+    <a class="btn" href="simulador/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#E8C08A" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/></svg>
+      <span>Simule seu financiamento grátis<small>Veja até quanto a Caixa libera e os apês que cabem</small></span>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="#E8C08A" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
+    </a>
+    <a class="btn" href="#busca">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#E8C08A" stroke-width="1.6"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Procurar meu apê<small>Escolha bairro, valor e quartos</small></span>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="#E8C08A" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
+    </a>
+    <a class="btn" href="estudo/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#E8C08A" stroke-width="1.6"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 14h6M12 11v6"/></svg>
+      <span>Estudo de preço grátis<small>Vendas registradas no prédio e anúncios parecidos</small></span>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="#E8C08A" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
+    </a>
+    <a class="btn" href="vender/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#E8C08A" stroke-width="1.6"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+      <span>Quero vender meu imóvel<small>Preencha e fale direto com a gente no WhatsApp</small></span>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="#E8C08A" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
+    </a>
+  </nav>
+
+  <section id="regioes" class="reveal">
+    <h2>Escolha a <span>região</span></h2>
+    <p class="sub">Toque na região e veja apartamentos disponíveis lá. Quer mais opções? A gente manda pelo WhatsApp.</p>
+    <div class="regs" id="regs"></div>
+  </section>
+
+  <section id="busca" class="reveal">
+    <h2>Onde você quer <span>morar?</span></h2>
+    <p class="sub">Marque os bairros e mande sua busca. A gente faz o garimpo por você.</p>
+    <div class="panel">
+      <div class="chips" id="bairros"></div>
+      <div class="row">
+        <div><label for="faixa">Até quanto?</label>
+          <select id="faixa"><option>até R$ 275 mil (MCMV Faixas 1 e 2)</option><option selected>até R$ 400 mil (MCMV Faixa 3)</option><option>até R$ 600 mil (MCMV Faixa 4)</option><option>acima de R$ 600 mil</option></select></div>
+        <div><label for="quartos">Quartos</label>
+          <select id="quartos"><option>1 ou mais</option><option selected>2 ou mais</option><option>3 ou mais</option><option>4 ou mais</option></select></div>
+      </div>
+      <a class="btn main wa" id="enviaBusca" href="#"><span>Enviar minha busca</span></a>
+    </div>
+  </section>
+
+
+  <footer>
+    <img src="img/logo.png" alt="">
+    AchouApê Imobiliária · Fortaleza-CE<br>Fátima, Aldeota, Papicu, Cocó, Parquelândia e região<br>
+    <button type="button" class="lk" id="abreCk">Cookies e privacidade</button>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="in">
+  <header><h2 id="shT"></h2><button type="button" class="x" id="shX" aria-label="Fechar">×</button></header>
+  <p class="sub" id="shSub"></p>
+  <div id="shList"></div>
+  <a class="btn main wa-reg mais" id="shMais" href="#"><span id="shMaisT">Quero mais opções<small>pelo WhatsApp</small></span></a>
+  <p class="note">Amostra de imóveis disponíveis. O mercado muda rápido: a gente confirma tudo pelo WhatsApp antes da visita.</p>
+</div></div>
+<div class="ck" id="ck" role="region" aria-label="Aviso de cookies">
+  <p>Usamos cookies da Meta e do TikTok para medir as visitas e mostrar anúncios de imóveis da sua região. Você escolhe.</p>
+  <details class="pv" style="color:#252A30"><summary style="color:#252A30">Saiba mais</summary><p style="margin:8px 0 12px">Se você aceitar, o site registra quais regiões e imóveis você abriu e se chamou no WhatsApp. Não coletamos nome, telefone ou e-mail aqui. Você pode mudar a escolha a qualquer momento em "Cookies e privacidade", no fim da página.</p></details>
+  <div class="bt"><button type="button" class="no" id="ckNo">Recusar</button><button type="button" class="ok" id="ckOk">Aceitar</button></div>
+</div>
+<div class="toast" id="toast" role="status">WhatsApp em breve: número ainda não configurado</div>
+<a class="fab wa" id="fab" data-msg="Olá! Vim pelo site da AchouApê." href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#041937"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+
+<script src="pixels.js"></script>
+<script>
+{
+/* ===== CONFIGURAÇÃO: troque aqui ===== */
+const WHATSAPP = '5585986189678';            // ex.: '5585999999999' (55 + DDD + número, só dígitos)
+/* Pixels: cole os IDs entre as aspas (vazio = desligado) */
+const META_PIXEL_ID = (window.ACHOU_PIXELS||{}).meta||'';                    // ex.: '123456789012345' (Gerenciador de Eventos da Meta)
+const TIKTOK_PIXEL_ID = (window.ACHOU_PIXELS||{}).tiktok||'';                  // ex.: 'CABCDEFGH1234567890' (TikTok Ads > Eventos)
+const REGIOES = [{"id":"fatima","nome":"Fátima e região","bairros":"Fátima, Benfica, Damas, Montese e Jardim América","imoveis":[{"bairro":"Montese","rua":"Rua Júlio César","preco":195,"area":64,"q":3,"v":1,"andar":"2º","elev":false,"fotos":["img/cat/fatima1_1.jpg","img/cat/fatima1_2.jpg","img/cat/fatima1_3.jpg","img/cat/fatima1_4.jpg","img/cat/fatima1_5.jpg"]},{"bairro":"Jardim América","rua":"Rua Grijalva Costa","preco":240,"area":78,"q":3,"v":1,"andar":"Térreo","elev":false,"fotos":["img/cat/fatima2_1.jpg","img/cat/fatima2_2.jpg","img/cat/fatima2_3.jpg","img/cat/fatima2_4.jpg","img/cat/fatima2_5.jpg"]},{"bairro":"Benfica","rua":"Rua Antenor Frota Wanderley","preco":280,"area":77,"q":2,"v":1,"andar":"2º","elev":false,"fotos":["img/cat/fatima3_1.jpg","img/cat/fatima3_2.jpg","img/cat/fatima3_3.jpg","img/cat/fatima3_4.jpg","img/cat/fatima3_5.jpg"]},{"bairro":"Fátima","rua":"Rua Dom Sebastião Leme","preco":395,"area":89,"q":3,"v":1,"andar":"2º","elev":true,"fotos":["img/cat/fatima4_1.jpg","img/cat/fatima4_2.jpg","img/cat/fatima4_3.jpg","img/cat/fatima4_4.jpg","img/cat/fatima4_5.jpg"]},{"bairro":"Damas","rua":"Rua Machado de Assis","preco":420,"area":72,"q":3,"v":2,"andar":"11º","elev":false,"fotos":["img/cat/fatima5_1.jpg","img/cat/fatima5_2.jpg","img/cat/fatima5_3.jpg","img/cat/fatima5_4.jpg","img/cat/fatima5_5.jpg"]},{"bairro":"Fátima","rua":"Rua General Silva Júnior","preco":429,"area":87,"q":3,"v":1,"andar":"","elev":true,"fotos":["img/cat/fatima6_1.jpg","img/cat/fatima6_2.jpg","img/cat/fatima6_3.jpg","img/cat/fatima6_4.jpg","img/cat/fatima6_5.jpg"]}],"capa":"img/cat/fatima6_1.jpg"},{"id":"aldeota","nome":"Aldeota e Dionísio Torres","bairros":"Aldeota, Dionísio Torres e Joaquim Távora","imoveis":[{"bairro":"Dionísio Torres","rua":"Rua Isac Amaral","preco":270,"area":85,"q":3,"v":1,"andar":"2º","elev":false,"fotos":["img/cat/aldeota1_1.jpg","img/cat/aldeota1_2.jpg","img/cat/aldeota1_3.jpg","img/cat/aldeota1_4.jpg","img/cat/aldeota1_5.jpg"]},{"bairro":"Joaquim Távora","rua":"Rua Antônio Augusto","preco":300,"area":62,"q":3,"v":1,"andar":"2º","elev":true,"fotos":["img/cat/aldeota2_1.jpg","img/cat/aldeota2_2.jpg","img/cat/aldeota2_3.jpg","img/cat/aldeota2_4.jpg","img/cat/aldeota2_5.jpg"]},{"bairro":"Aldeota","rua":"Rua Monsenhor Bruno","preco":390,"area":150,"q":3,"v":1,"andar":"3º","elev":true,"fotos":["img/cat/aldeota3_1.jpg","img/cat/aldeota3_2.jpg","img/cat/aldeota3_3.jpg","img/cat/aldeota3_4.jpg","img/cat/aldeota3_5.jpg"]},{"bairro":"Aldeota","rua":"Rua Padre Quinderé","preco":390,"area":60,"q":3,"v":1,"andar":"","elev":true,"fotos":["img/cat/aldeota4_1.jpg","img/cat/aldeota4_2.jpg","img/cat/aldeota4_3.jpg","img/cat/aldeota4_4.jpg","img/cat/aldeota4_5.jpg"]},{"bairro":"Aldeota","rua":"Rua Monsenhor Catão","preco":400,"area":100,"q":3,"v":1,"andar":"5º","elev":true,"fotos":["img/cat/aldeota5_1.jpg","img/cat/aldeota5_2.jpg","img/cat/aldeota5_3.jpg","img/cat/aldeota5_4.jpg","img/cat/aldeota5_5.jpg"]},{"bairro":"Dionísio Torres","rua":"Rua Dom Expedito Lopes","preco":430,"area":135,"q":3,"v":2,"andar":"","elev":true,"fotos":["img/cat/aldeota6_1.jpg","img/cat/aldeota6_2.jpg","img/cat/aldeota6_3.jpg","img/cat/aldeota6_4.jpg","img/cat/aldeota6_5.jpg"]}],"capa":"img/cat/aldeota3_3.jpg"},{"id":"papicu","nome":"Papicu, Cocó e Vicente Pinzón","bairros":"Papicu, Cocó e Vicente Pinzón","imoveis":[{"bairro":"Vicente Pinzón","rua":"Rua Miguel Calmont","preco":215,"area":69,"q":3,"v":1,"andar":"3º","elev":false,"fotos":["img/cat/papicu1_1.jpg","img/cat/papicu1_2.jpg","img/cat/papicu1_3.jpg","img/cat/papicu1_4.jpg","img/cat/papicu1_5.jpg"]},{"bairro":"Papicu","rua":"Rua Ramos Botelho","preco":270,"area":62,"q":3,"v":1,"andar":"6º","elev":true,"fotos":["img/cat/papicu2_1.jpg","img/cat/papicu2_2.jpg","img/cat/papicu2_3.jpg","img/cat/papicu2_4.jpg","img/cat/papicu2_5.jpg"]},{"bairro":"Papicu","rua":"Rua Fausto Cabral","preco":280,"area":65,"q":3,"v":1,"andar":"","elev":true,"fotos":["img/cat/papicu3_1.jpg","img/cat/papicu3_2.jpg","img/cat/papicu3_3.jpg","img/cat/papicu3_4.jpg","img/cat/papicu3_5.jpg"]},{"bairro":"Cocó","rua":"Av. Santos Dumont","preco":299,"area":100,"q":3,"v":1,"andar":"Térreo","elev":false,"fotos":["img/cat/papicu4_1.jpg","img/cat/papicu4_2.jpg","img/cat/papicu4_3.jpg","img/cat/papicu4_4.jpg","img/cat/papicu4_5.jpg"]},{"bairro":"Vicente Pinzón","rua":"Rua Visconde de Cairu","preco":330,"area":130,"q":3,"v":1,"andar":"5º","elev":true,"fotos":["img/cat/papicu5_1.jpg","img/cat/papicu5_2.jpg","img/cat/papicu5_3.jpg","img/cat/papicu5_4.jpg","img/cat/papicu5_5.jpg"]},{"bairro":"Papicu","rua":"Rua Ramos Botelho","preco":360,"area":95,"q":3,"v":2,"andar":"","elev":true,"fotos":["img/cat/papicu6_1.jpg","img/cat/papicu6_2.jpg","img/cat/papicu6_3.jpg","img/cat/papicu6_4.jpg","img/cat/papicu6_5.jpg"]}],"capa":"img/cat/papicu6_1.jpg"},{"id":"oeste","nome":"Parquelândia e Jacarecanga","bairros":"Parquelândia, Jacarecanga e Farias Brito","imoveis":[{"bairro":"Parquelândia","rua":"Av. Bezerra de Menezes","preco":270,"area":109,"q":3,"v":2,"andar":"3º","elev":false,"fotos":["img/cat/oeste1_1.jpg","img/cat/oeste1_2.jpg","img/cat/oeste1_3.jpg","img/cat/oeste1_4.jpg","img/cat/oeste1_5.jpg"]},{"bairro":"Jacarecanga","rua":"Av. Filomeno Gomes","preco":380,"area":96,"q":3,"v":1,"andar":"","elev":true,"fotos":["img/cat/oeste2_1.jpg","img/cat/oeste2_2.jpg","img/cat/oeste2_3.jpg","img/cat/oeste2_4.jpg","img/cat/oeste2_5.jpg"]},{"bairro":"Jacarecanga","rua":"Av. Francisco Sá","preco":415,"area":89,"q":3,"v":1,"andar":"","elev":true,"fotos":["img/cat/oeste3_1.jpg","img/cat/oeste3_2.jpg","img/cat/oeste3_3.jpg","img/cat/oeste3_4.jpg","img/cat/oeste3_5.jpg"]},{"bairro":"Parquelândia","rua":"Rua Dom Lino","preco":420,"area":110,"q":3,"v":2,"andar":"7º","elev":true,"fotos":["img/cat/oeste4_1.jpg","img/cat/oeste4_2.jpg","img/cat/oeste4_3.jpg","img/cat/oeste4_4.jpg","img/cat/oeste4_5.jpg"]},{"bairro":"Jacarecanga","rua":"Rua Padre Constantino","preco":430,"area":65,"q":3,"v":2,"andar":"10º","elev":true,"fotos":["img/cat/oeste5_1.jpg","img/cat/oeste5_2.jpg","img/cat/oeste5_3.jpg","img/cat/oeste5_4.jpg","img/cat/oeste5_5.jpg"]}],"capa":"img/cat/oeste5_1.jpg"}];
+const BAIRROS = ['Fátima','Benfica','Damas','Montese','Aldeota','Dionísio Torres','Joaquim Távora','Varjota','Papicu','Cocó','Vicente Pinzón','Parquelândia','Jacarecanga','Meireles'];
+/* ===================================== */
+
+const wa = t => WHATSAPP ? 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(t) : '#sem-whatsapp';
+const toast = document.getElementById('toast');
+document.addEventListener('click', e => { const a = e.target.closest('a[href="#sem-whatsapp"]'); if (!a) return; e.preventDefault();
+  toast.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => toast.classList.remove('on'), 2600); });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelectorAll('a.wa[data-msg]').forEach(a => a.href = wa(a.dataset.msg));
+
+/* ===== Pixels (só depois do aceite de cookies) ===== */
+const CK = 'achouape_cookies';
+let pixOn = false;
+const loadPixels = () => {
+  if (pixOn) return; pixOn = true;
+  if (META_PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', META_PIXEL_ID); fbq('track', 'PageView');
+  }
+  if (TIKTOK_PIXEL_ID) {
+    !function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var s=d.createElement("script");s.type="text/javascript",s.async=!0,s.src=r+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(s,a)};
+    ttq.load(TIKTOK_PIXEL_ID); ttq.page();}(window,document,'ttq');
+  }
+};
+/* nome do evento personalizado por região: Catalogo_Fatima, WhatsApp_Fatima ... */
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const track = (tipo, regiao, extra = {}) => {
+  if (!pixOn) return;
+  const r = REGIOES.find(x => x.id === regiao), nome = r ? r.nome : (regiao || 'geral');
+  const p = Object.assign({content_name: nome, content_category: 'regiao', regiao: regiao || 'geral'}, extra);
+  const tt = Object.assign({content_id: regiao || 'geral', content_type: 'product', content_name: nome}, extra.imovel ? {description: extra.imovel} : {});
+  if (window.fbq) {
+    if (tipo === 'catalogo') { fbq('track', 'ViewContent', p); fbq('trackCustom', 'Catalogo_' + cap(regiao), p); }
+    if (tipo === 'imovel') { fbq('trackCustom', 'CliqueImovel', p); fbq('trackCustom', 'Imovel_' + cap(regiao), p); }
+    if (tipo === 'whatsapp') { fbq('track', 'Lead', p); if (r) fbq('trackCustom', 'WhatsApp_' + cap(regiao), p); }
+  }
+  if (window.ttq) {
+    if (tipo === 'catalogo') ttq.track('ViewContent', tt);
+    if (tipo === 'imovel') ttq.track('ClickButton', tt);
+    if (tipo === 'whatsapp') ttq.track('Contact', tt);
+  }
+};
+const ck = document.getElementById('ck');
+const setCk = v => { try { localStorage.setItem(CK, v); } catch (e) {} ck.classList.remove('on'); if (v === 'sim') loadPixels(); else if (pixOn) location.reload(); };
+document.getElementById('ckOk').onclick = () => setCk('sim');
+document.getElementById('ckNo').onclick = () => setCk('nao');
+document.getElementById('abreCk').onclick = () => ck.classList.add('on');
+let ckv = null; try { ckv = localStorage.getItem(CK); } catch (e) {}
+if (ckv === 'sim') loadPixels(); else if (ckv !== 'nao') setTimeout(() => ck.classList.add('on'), 900);
+/* todo clique em WhatsApp vira evento de contato */
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="https://wa.me/"]'); if (!a) return;
+  track('whatsapp', a.dataset.reg || '', a.dataset.im ? {imovel: a.dataset.im} : {}); }, true);
+
+/* regiões */
+const brl = n => 'R$ ' + String(n).replace('.', ',') + ' mil';
+document.getElementById('regs').innerHTML = REGIOES.map(r => `<a class="reg" href="#catalogo-${r.id}" data-reg="${r.id}">
+  <img src="${esc(r.capa || r.imoveis[0].fotos[0])}" alt="" loading="lazy" decoding="async"><span>${esc(r.nome)}<small>${r.imoveis.length} apês · a partir de ${brl(Math.min(...r.imoveis.map(m => m.preco)))}</small></span></a>`).join('');
+const sheet = document.getElementById('sheet'), shList = document.getElementById('shList'), shMais = document.getElementById('shMais');
+let lastFocus = null, aberta = null;
+const abrir = id => {
+  const r = REGIOES.find(x => x.id === id); if (!r) return;
+  aberta = id;
+  document.getElementById('shT').textContent = r.nome;
+  document.getElementById('shSub').textContent = r.bairros + '. Deslize as fotos de cada apê.';
+  shList.innerHTML = r.imoveis.map(m => { const desc = `${m.rua} (${m.bairro}), ${brl(m.preco)}, ${m.area} m²`;
+    return `<article class="im"><div class="ph"><div class="gal">${m.fotos.map((f, i) => `<img src="${esc(f)}" alt="Apartamento em ${esc(m.bairro)}, foto ${i + 1}" loading="lazy" decoding="async">`).join('')}</div>
+    <span class="bq">${esc(m.bairro)}</span><span class="cnt">${m.fotos.length} fotos</span></div>
+    <div class="body"><div class="price">${brl(m.preco)}</div><p class="street">${esc(m.rua)}</p>
+    <ul class="specs"><li>${m.area} m²</li><li>${m.q} quartos</li>${m.v ? `<li>${m.v} ${m.v > 1 ? 'vagas' : 'vaga'}</li>` : ''}${m.andar ? `<li>${esc(m.andar === 'Térreo' ? 'Térreo' : m.andar + ' andar')}</li>` : ''}</ul>
+    <a class="btn" data-reg="${r.id}" data-im="${esc(desc)}" href="${wa(`Olá! Vi no site o apê na ${desc}. Quero ver!`)}">Quero ver este apê</a></div></article>`; }).join('');
+  shMais.dataset.reg = r.id;
+  shMais.href = wa(`Olá! Vi o catálogo de ${r.nome} no site e quero mais opções de apartamento nessa região.`);
+  document.getElementById('shMaisT').innerHTML = `Quero mais opções em ${esc(r.nome)}<small>Resposta pelo WhatsApp</small>`;
+  shList.querySelectorAll('.gal').forEach(g => { let d = false; g.addEventListener('scroll', () => { if (!d) { d = true; track('imovel', id, {imovel: g.closest('.im').querySelector('.btn').dataset.im}); } }, {passive: true}); });
+  lastFocus = document.activeElement; sheet.classList.add('on'); sheet.scrollTop = 0; document.body.style.overflow = 'hidden';
+  document.getElementById('shX').focus({preventScroll: true});
+  track('catalogo', id);
+};
+const fechar = () => { if (!aberta) return; aberta = null; sheet.classList.remove('on'); document.body.style.overflow = '';
+  if (location.hash.startsWith('#catalogo-')) history.replaceState(null, '', location.pathname + location.search + '#regioes');
+  if (lastFocus) lastFocus.focus({preventScroll: true}); };
+const rota = () => { const m = location.hash.match(/^#catalogo-(\w+)/); if (m) abrir(m[1]); else fechar(); };
+addEventListener('hashchange', rota); rota();
+document.getElementById('shX').onclick = () => { location.hash = 'regioes'; };
+addEventListener('keydown', e => { if (e.key === 'Escape' && aberta) document.getElementById('shX').click(); });
+
+/* busca */
+const sel = new Set(['Aldeota', 'Meireles']);
+const bz = document.getElementById('bairros');
+bz.innerHTML = BAIRROS.map(b => `<button type="button" class="chip" aria-pressed="${sel.has(b)}">${esc(b)}</button>`).join('');
+const faixa = document.getElementById('faixa'), quartos = document.getElementById('quartos'), eb = document.getElementById('enviaBusca');
+const upBusca = () => { const b = [...sel]; eb.href = wa(`Olá! Procuro apartamento ${b.length ? 'em ' + b.join(', ') : 'em Fortaleza'}, ${faixa.value}, ${quartos.value} quartos. Pode me ajudar?`); };
+bz.addEventListener('click', e => { const t = e.target.closest('.chip'); if (!t) return; const n = t.textContent; sel.has(n) ? sel.delete(n) : sel.add(n); t.setAttribute('aria-pressed', sel.has(n)); upBusca(); });
+faixa.onchange = quartos.onchange = upBusca; upBusca();
+
+
+/* revelar ao rolar + botão flutuante */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+document.querySelectorAll('.reveal').forEach(s => io.observe(s));
+const fab = document.getElementById('fab');
+addEventListener('scroll', () => fab.classList.toggle('on', scrollY > innerHeight * .8), {passive: true});
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const cv = document.getElementById('bg');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ok = !!window.THREE;
+let renderer;
+if (ok) { try { renderer = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true, powerPreference: 'low-power'}); } catch (e) { ok = false; } }
+if (!ok) { document.body.classList.add('no3d'); cv.remove(); }
+else {
+  const T = THREE;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+  const scene = new T.Scene();
+  const cam = new T.PerspectiveCamera(38, 1, .1, 100);
+  cam.position.set(0, 0, 9);
+
+  /* símbolo da logo (coordenadas em pixels da logo 1254px) */
+  const P = (x, y) => new T.Vector2((x - 620) / 95, -(y - 462) / 95);
+  const poly = pts => { const s = new T.Shape(); pts.forEach(([x, y], i) => i ? s.lineTo(P(x, y).x, P(x, y).y) : s.moveTo(P(x, y).x, P(x, y).y)); s.closePath(); return s; };
+  const bar = (x1, y1, x2, y2, w) => { const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), nx = -dy / L * w / 2, ny = dx / L * w / 2;
+    return poly([[x1 + nx, y1 + ny], [x2 + nx, y2 + ny], [x2 - nx, y2 - ny], [x1 - nx, y1 - ny]]); };
+  const ext = {depth: .34, bevelEnabled: true, bevelThickness: .05, bevelSize: .035, bevelSegments: 3, curveSegments: 4};
+  const gold = new T.MeshStandardMaterial({color: 0xD9A35F, metalness: .72, roughness: .27});
+  const bronze = new T.MeshStandardMaterial({color: 0xBC7C41, metalness: .75, roughness: .3});
+  const light = new T.MeshStandardMaterial({color: 0xE8C08A, metalness: .6, roughness: .3});
+  const cream = new T.MeshStandardMaterial({color: 0xE9D3B2, metalness: .35, roughness: .4});
+  const parts = [
+    [bar(368, 628, 594, 408, 74), bronze],
+    [bar(566, 402, 790, 690, 68), gold],
+    [bar(378, 700, 590, 530, 30), cream],
+    [poly([[632, 296], [742, 213], [742, 272], [696, 306], [696, 452], [632, 388]]), light],
+    [poly([[746, 298], [875, 404], [875, 712], [832, 712], [832, 430], [800, 404], [800, 360], [746, 318]]), gold],
+    [poly([[570, 617], [604, 617], [604, 651], [570, 651]]), cream], [poly([[620, 617], [654, 617], [654, 651], [620, 651]]), cream],
+    [poly([[570, 664], [604, 664], [604, 698], [570, 698]]), cream], [poly([[620, 664], [654, 664], [654, 698], [620, 698]]), cream]
+  ];
+  const mark = new T.Group();
+  parts.forEach(([s, m], i) => { const me = new T.Mesh(new T.ExtrudeGeometry(s, ext), m); me.position.z = (i % 3) * .06; mark.add(me); });
+  const box = new T.Box3().setFromObject(mark), c = box.getCenter(new T.Vector3());
+  mark.children.forEach(m => m.position.sub(c));
+  const holder = new T.Group(); holder.add(mark); scene.add(holder);
+
+  /* luzes */
+  scene.add(new T.AmbientLight(0x8fa3c9, .35));
+  const key = new T.DirectionalLight(0xfff1dc, .9); key.position.set(3, 5, 6); scene.add(key);
+  const rim = new T.DirectionalLight(0x5f86d6, 1.1); rim.position.set(-6, 2, -4); scene.add(rim);
+  const spot = new T.PointLight(0xffd59a, .9, 20); spot.position.set(0, 0, 5); scene.add(spot);
+
+  /* poeira dourada */
+  const N = innerWidth < 600 ? 260 : 420, pos = new Float32Array(N * 3), spd = new Float32Array(N);
+  for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - .5) * 14; pos[i * 3 + 1] = (Math.random() - .5) * 16; pos[i * 3 + 2] = (Math.random() - .5) * 8 - 1; spd[i] = .002 + Math.random() * .006; }
+  const pg = new T.BufferGeometry(); pg.setAttribute('position', new T.BufferAttribute(pos, 3));
+  const dot = document.createElement('canvas'); dot.width = dot.height = 32;
+  const g = dot.getContext('2d'), rg = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+  rg.addColorStop(0, 'rgba(255,230,190,1)'); rg.addColorStop(.35, 'rgba(232,192,138,.6)'); rg.addColorStop(1, 'rgba(232,192,138,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, 32, 32);
+  const pts = new T.Points(pg, new T.PointsMaterial({size: .12, map: new T.CanvasTexture(dot), transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: .85}));
+  scene.add(pts);
+
+  /* interação: arrastar, mexer o dedo/mouse e rolar */
+  let tx = 0, ty = 0, drag = null, spin = 0, vel = 0, lx = 0, ly = 0;
+  const hero = document.querySelector('.hero');
+  addEventListener('pointermove', e => { lx = e.clientX / innerWidth - .5; ly = e.clientY / innerHeight - .5;
+    if (drag !== null) { const d = e.clientX - drag; drag = e.clientX; vel = d * .012; spin += vel; } }, {passive: true});
+  hero.addEventListener('pointerdown', e => { drag = e.clientX; });
+  addEventListener('pointerup', () => { drag = null; });
+  addEventListener('pointercancel', () => { drag = null; });
+  hero.style.touchAction = 'pan-y';
+
+  const size = () => { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); draw(0); };
+  let t0 = performance.now(), running = true, raf = 0;
+  function draw(dt) {
+    const sy = scrollY, vh = innerHeight, k = Math.min(sy / vh, 1.6);
+    const vH = 2 * cam.position.z * Math.tan(cam.fov * Math.PI / 360), vW = vH * cam.aspect;
+    const s = Math.min(vW * .7 / 5.4, vH * .38 / 5.3);
+    holder.scale.setScalar(s * (1 - k * .25));
+    holder.position.y = vH * .17 + k * vH * .55;
+    if (drag === null) { vel *= .95; spin += vel + (reduce ? 0 : dt * .00025); }
+    tx += ((lx * .5) - tx) * .06; ty += ((ly * .35) - ty) * .06;
+    holder.rotation.y = spin + k * 2.4 + tx;
+    holder.rotation.x = ty + Math.sin(performance.now() * .0007) * (reduce ? 0 : .06);
+    spot.position.x = lx * 6; spot.position.y = -ly * 5 + 1;
+    if (!reduce) { for (let i = 0; i < N; i++) { pos[i * 3 + 1] += spd[i] * dt * .06; if (pos[i * 3 + 1] > 8) pos[i * 3 + 1] = -8; } pg.attributes.position.needsUpdate = true; }
+    pts.rotation.y = k * .4 + tx * .3;
+    cv.style.opacity = String(1 - Math.min(k, 1) * .55);
+    renderer.render(scene, cam);
+  }
+  function loop(t) { const dt = Math.min(t - t0, 50); t0 = t; draw(dt); if (running) raf = requestAnimationFrame(loop); }
+  addEventListener('resize', size); size();
+  if (reduce) { addEventListener('scroll', () => draw(0), {passive: true}); addEventListener('pointermove', () => draw(0), {passive: true}); }
+  else { raf = requestAnimationFrame(loop);
+    document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { t0 = performance.now(); raf = requestAnimationFrame(loop); } else cancelAnimationFrame(raf); }); }
+}
+}
+</script>
+</body>
+</html>

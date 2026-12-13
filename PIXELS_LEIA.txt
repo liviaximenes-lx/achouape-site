@@ -1,0 +1,37 @@
+AchouApê — site link na bio (versão 12/12/2026: catálogos por região)
+
+COMO PUBLICAR NO NETLIFY
+1. Entre no Netlify, abra o site da AchouApê e vá em "Deploys".
+2. Arraste o arquivo achouape-site.zip (ou a pasta descompactada) para a área "Drag and drop".
+3. Pronto. O link continua o mesmo.
+
+ONDE COLAR OS IDs DOS PIXELS
+Abra o arquivo pixels.js (bloco de notas). Cole o número entre as aspas de meta e tiktok. Um lugar só: vale para o site e para o simulador.
+Exemplo: window.ACHOU_PIXELS={meta:'123456789012345',tiktok:'CABCDEFGH1234567890'};
+Vazio = pixel desligado. Os pixels só ligam depois que a pessoa toca em "Aceitar" no aviso de cookies.
+
+LINK DIRETO PARA ANÚNCIO (abre o catálogo da região na hora)
+  .../#catalogo-fatima    Fátima e região (Fátima, Benfica, Damas, Montese, Jardim América)
+  .../#catalogo-aldeota   Aldeota e Dionísio Torres (+ Joaquim Távora)
+  .../#catalogo-papicu    Papicu, Cocó e Vicente Pinzón
+  .../#catalogo-oeste     Parquelândia e Jacarecanga
+
+EVENTOS QUE O SITE ENVIA
+Meta:
+  ViewContent + Catalogo_Fatima / Catalogo_Aldeota / Catalogo_Papicu / Catalogo_Oeste  -> abriu o catálogo da região
+  CliqueImovel + Imovel_<Regiao>   -> passou as fotos de um apê (parâmetro "imovel" = rua, preço, m²)
+  Lead + WhatsApp_<Regiao>         -> clicou no WhatsApp a partir daquela região (conversão)
+  Lead (regiao = geral)            -> WhatsApp do topo, da busca ou do estudo de preço
+TikTok:
+  ViewContent (content_id = fatima/aldeota/papicu/oeste) -> abriu o catálogo
+  ClickButton                                             -> passou as fotos de um apê
+  Contact                                                 -> clicou no WhatsApp
+
+PÚBLICOS SUGERIDOS (Meta)
+  "Abriu Fátima - 30 dias" = evento personalizado Catalogo_Fatima. Anúncio de Fátima vai só para esse público.
+  Otimizar campanhas pelo evento Lead.
+
+SIMULADOR (link: seusite.netlify.app/simulador/ , pode ir direto no link da bio)
+  Meta: ViewContent + Simulador_Simulou (mexeu nos números; só a faixa do resultado, nunca renda), Lead + Simulador_WhatsApp (clicou no WhatsApp), Simulador_Compartilhar.
+  TikTok: ViewContent, Contact, ClickButton.
+  A mensagem do WhatsApp já vai com renda, entrada, FGTS, valor que cabe e 1ª parcela.
